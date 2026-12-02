@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "nexthop": {
+      "source": {
+        "source": "github",
+        "repo": "nexthopsolutions/nexthop-dev-standards"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "nexthop@nexthop": true
+  }
+}

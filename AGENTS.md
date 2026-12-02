@@ -11,7 +11,7 @@ Licença e atribuições: consulte LICENSE e NOTICE na raiz do repositório.
 Stack Docker Compose de NetFlow para provedores (Elasticsearch, Kibana, Filebeat e Grafana),
 pública sob Apache-2.0, single-node para laboratório e testes locais (`README.md`).
 
-<!-- nexthop:inicio · gerado da camada v9.5.0 por tools/sync-agents-md.mjs — não edite dentro do bloco -->
+<!-- nexthop:inicio · gerado da camada v11.0.0 por tools/sync-agents-md.mjs — não edite dentro do bloco -->
 
 ## Camada NextHop — contrato de entrada
 
@@ -32,15 +32,14 @@ independentes. Não há designação obrigatória, e agente não compra o que a 
 | Codex, Copilot, Cursor, Gemini | skills em `~/.agents/skills`: comece por `nexthop-camada`; cada intenção é `nexthop-comando-<intenção>` |
 
 Intenções: `gates` (primeiro, sem agente), `entrega`, `revisar`, `visual`, `design`, `marca`,
-`seguranca`, `investigar` e `soltar`. Sem a camada instalada, valem este bloco e a CI do projeto.
+`seguranca`, `investigar`, `soltar` e `limpar` (só a pedido). Sem a camada, valem este bloco e a CI.
 
 ### A máquina antes do agente
 
-Rode a intenção `gates` antes de pedir julgamento: classe de risco do diff (`classify-diff`),
-suíte do projeto e varredura de segredo (`audit-scan`). Classe C é recomendação medida de
-revisão de segurança, não ordem. Pedido vago, relato ("deu erro"), solução pronta sem o problema
-ou sem critério de aceite vai primeiro ao `analista-requisitos`; tarefa grande que cruza
-domínios, ao `arquiteto-software`.
+Rode a intenção `gates` antes de pedir julgamento: classe de risco do diff (`classify-diff`), suíte
+do projeto e varredura de segredo (`audit-scan`). Classe C é recomendação medida de revisão de
+segurança, não ordem. Pedido vago, relato ("deu erro"), solução pronta sem o problema ou sem critério
+de aceite vai primeiro ao `requirements-analyst`; tarefa grande que cruza domínios, ao `architect`.
 
 ### Velocidade: paralelo, sem sobreposição
 
@@ -57,19 +56,21 @@ Velocidade é prioridade: o que não depende de outro resultado roda ao mesmo te
 
 Cada um existe porque um incidente aconteceu.
 
+- **Sempre em pt-BR, também depois de compactação:** resposta, recap, briefing, PR e documentação.
+  Commit em inglês (Conventional Commits); identificador de código e log seguem o repositório.
 - **Commit, push, tag e instalação de dependência são da sessão principal**, por decisão humana
   para aquela execução e aquele escopo. Subagente não faz nenhum dos quatro.
+- **Commit e PR sem coautoria nem atribuição de IA**, mesmo quando o harness da ferramenta sugere.
 - **Fronteira de repositório:** trabalhe só no projeto em que a sessão abriu; os outros são
   leitura. Escrever em outro exige pedido que nomeie o projeto e a ação.
+- **Papel rígido** (`docs/_meta/papeis.md`): fora do papel, devolva ao dono; quem faz não aprova.
 - **Duas sessões no mesmo repositório usam worktrees próprios.** Nunca `stash`, `checkout`,
   `reset` ou `restore` em árvore que não é sua.
 - **Nunca `rm -rf` em diretório compartilhado** (raiz de scratchpad, `/tmp`): remova só o que
   você criou, por caminho nomeado.
-- **Dois agentes da mesma leva nunca editam o mesmo arquivo**, e cada um trabalha na própria
-  árvore.
-- **Documentação da versão instalada antes de escrever contra API de framework:** Laravel e
-  pacote PHP pelo `SearchDocs` do Boost; o resto pelo Context7. Sem resposta, escreva "não
-  confirmado na documentação".
+- **Dois agentes da mesma leva nunca editam o mesmo arquivo**, e cada um trabalha na própria árvore.
+- **Documentação da versão instalada antes de escrever contra API de framework:** Laravel e PHP no
+  `SearchDocs` do Boost; o resto no Context7. Sem resposta, escreva "não confirmado na documentação".
 - **Decisão de negócio, custo, risco jurídico ou fiscal volta ao humano.**
 
 ### Stack
@@ -81,10 +82,9 @@ institucional própria do repositório vence esta.
 
 ### Fatos deste projeto
 
-Stack, portas, locales e tenancy variam. Leia o overlay do projeto quando existir: no Claude
-Code ele entra sozinho; nas outras ferramentas, pela skill `nexthop-projeto-<slug>`.
-Sem overlay, não bloqueia: levante do checkout (manifests, locks, CI, `docs/`) e registre de
-onde veio cada fato.
+Stack, portas, locales e tenancy variam. Leia o overlay do projeto quando existir: no Claude Code ele
+entra sozinho; nas outras ferramentas, pela skill `nexthop-projeto-<slug>`. Sem overlay, não bloqueia:
+levante do checkout (manifests, locks, CI, `docs/`) e registre de onde veio cada fato.
 
 ### Este arquivo
 
