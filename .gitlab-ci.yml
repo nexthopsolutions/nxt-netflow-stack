@@ -1,0 +1,12 @@
+# CI mínima da casa: varredura de segredo (gitleaks) em todo merge request,
+# na branch padrão e nas tags, pelo componente do ci-templates. Falso
+# positivo conferido vai para um .gitleaks.toml na raiz.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
+
+include:
+  - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/secret-scan@1.3.0
