@@ -9,4 +9,4 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
 
 include:
-  - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/secret-scan@1.3.0
+  - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/secret-scan@1.5.0
