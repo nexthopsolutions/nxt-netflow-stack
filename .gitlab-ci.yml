@@ -10,3 +10,13 @@ workflow:
 
 include:
   - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/secret-scan@1.5.0
+  # Varredura de segurança (evocode-ia/plataforma/engineering#3): Trivy nos
+  # lockfiles, SBOM CycloneDX e SAST do GitLab; no CE o resultado
+  # fica nos artefatos dos jobs.
+  - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/security-scan@1.6.0
+
+# Primeira adoção do security-scan: o Trivy roda e guarda o relatório, mas não
+# trava o merge. O gate passa a valer depois que alguém ler a primeira rodada
+# (evocode-ia/plataforma/engineering#3).
+"trivy:dependencias":
+  allow_failure: true
