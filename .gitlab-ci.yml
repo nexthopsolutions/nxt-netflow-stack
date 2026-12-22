@@ -15,8 +15,8 @@ include:
   # fica nos artefatos dos jobs.
   - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/security-scan@1.6.0
 
-# Primeira adoção do security-scan: o Trivy roda e guarda o relatório, mas não
-# trava o merge. O gate passa a valer depois que alguém ler a primeira rodada
-# (evocode-ia/plataforma/engineering#3).
+# A integração exige a análise de dependências, inclusive as de desenvolvimento.
 "trivy:dependencias":
-  allow_failure: true
+  allow_failure: false
+  variables:
+    TRIVY_INCLUDE_DEV_DEPS: "true"
