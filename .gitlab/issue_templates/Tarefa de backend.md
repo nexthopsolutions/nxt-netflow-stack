@@ -4,7 +4,7 @@ TAREFA DE BACKEND — Recorte de backend de uma Especificação. Crie no reposit
 Título: `[ENG-<número do pedido>] <assunto>`.
 
 A **Especificação é a fonte da verdade**. Se algo aqui divergir dela, vale a Especificação; se ela estiver errada, é corrigida antes do código.
-Depois de criar, ponha esta issue na milestone da entrega (`ENG-<número do pedido>`) e ligue-a à Especificação com `/relate nexthop-solutions/camada/engineering#<N>` num comentário. Se ela depende de outra tarefa, aplique `status::bloqueado` e escreva "Bloqueada por <grupo/projeto#N>" em Notas.
+Depois de criar, ponha esta issue na milestone da entrega (`ENG-<número do pedido>`) e ligue-a à Especificação com `/relate nexthop-solutions/camada/engineering#<N>` num comentário. Se ela depende de outra tarefa, aplique `Bloqueado` e escreva "Bloqueada por <grupo/projeto#N>" em Notas.
 Dúvida que afete regra ou contrato: comente na Especificação; a resposta vem como correção no texto dela.
 -->
 

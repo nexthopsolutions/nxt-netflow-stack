@@ -1,0 +1,22 @@
+# CI mínima da casa: varredura de segredo (gitleaks) em todo merge request,
+# na branch padrão e nas tags, pelo componente do ci-templates. Falso
+# positivo conferido vai para um .gitleaks.toml na raiz.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
+
+include:
+  - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/secret-scan@1.5.0
+  # Varredura de segurança (evocode-ia/plataforma/engineering#3): Trivy nos
+  # lockfiles, SBOM CycloneDX e SAST do GitLab; no CE o resultado
+  # fica nos artefatos dos jobs.
+  - component: $CI_SERVER_FQDN/evocode-ia/plataforma/ci-templates/security-scan@1.6.0
+
+# A integração exige a análise de dependências, inclusive as de desenvolvimento.
+"trivy:dependencias":
+  allow_failure: false
+  variables:
+    TRIVY_INCLUDE_DEV_DEPS: "true"

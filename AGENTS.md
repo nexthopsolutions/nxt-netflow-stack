@@ -123,8 +123,8 @@ existente. `docker compose restart` não aplica mudança de variável: use `up -
 
 ## Fatos deste projeto
 
-- **Versões fixadas no Compose** (verificadas em 01/10/2026, `README.md`): Elasticsearch, Kibana e
-  Filebeat 9.5.4 (sempre na mesma versão), Grafana 13.2.3, curl 8.22.0.
+- **Versões fixadas no Compose** (verificadas em 07/12/2026, `README.md`): Elasticsearch, Kibana e
+  Filebeat 9.6.0 (sempre na mesma versão), Grafana 13.3.2, curl 8.23.0.
 - **Portas**: Elasticsearch 9200, Kibana 5601 e Grafana 3000 em `127.0.0.1` (`HTTP_BIND_ADDRESS`);
   Filebeat UDP/2055 em todas as interfaces.
 - **Sem CI** no repositório; o teste é o `scripts/smoke-test.py`, que não valida exportador físico,
@@ -139,7 +139,7 @@ existente. `docker compose restart` não aplica mudança de variável: use `up -
 - **A retenção apaga dado de forma definitiva**: `delete.min_age` 7d contado do rollover (1d ou 5gb),
   ou seja, cerca de 7 a 8 dias. O JSON versionado é a fonte (`setup.ilm.overwrite: true`); mudança
   feita só pelo Kibana é sobrescrita (`README.md`, *Persistência, retenção e atualização*).
-- **Não monte volume do Elastic 8.12.2 no 9.5.4**; os volumes atuais têm nomes novos e a atualização
+- **Não monte volume do Elastic 8.12.2 no 9.6.0**; os volumes atuais têm nomes novos e a atualização
   segue o caminho oficial da Elastic.
 - O Compose recusa senha vazia; `KIBANA_SYSTEM_PASSWORD` só aceita letras, números, `_` e `-`.
 - O Elasticsearch tem limite de 1 GB no Compose e heap de 512 MB: subiu o heap, suba o limite.

@@ -4,6 +4,7 @@ Autor/desenvolvedor: Elizandro Pacheco — NextHop Solutions® (https://nexthop.
 Licença e atribuições: consulte LICENSE e NOTICE na raiz do repositório.
 Modificado em 2026-10-01: atualização da stack, testes, documentação e avisos.
 Modificado em 2026-10-28: README reorganizado no padrão de documentação dos repositórios.
+Modificado em 2026-12-07: versões da stack atualizadas (Elastic 9.6.0, Grafana 13.3.2, curl 8.23.0).
 -->
 
 <div align="center">
@@ -19,10 +20,10 @@ Modificado em 2026-10-28: README reorganizado no padrão de documentação dos r
 [![Último commit](https://img.shields.io/github/last-commit/nexthopsolutions/nxt-netflow-stack?style=for-the-badge&label=%C3%BAltimo%20commit&color=04B4EF)](https://github.com/nexthopsolutions/nxt-netflow-stack/commits)
 [![Estrelas](https://img.shields.io/github/stars/nexthopsolutions/nxt-netflow-stack?style=for-the-badge&label=estrelas&color=A0CC3B)](https://github.com/nexthopsolutions/nxt-netflow-stack/stargazers)
 
-![Elasticsearch](https://img.shields.io/badge/Elasticsearch-9.5.4-005571?style=flat-square&logo=elasticsearch&logoColor=white)
-![Kibana](https://img.shields.io/badge/Kibana-9.5.4-005571?style=flat-square&logo=kibana&logoColor=white)
-![Filebeat](https://img.shields.io/badge/Filebeat-9.5.4-005571?style=flat-square&logo=beats&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-13.2.3-F46800?style=flat-square&logo=grafana&logoColor=white)
+![Elasticsearch](https://img.shields.io/badge/Elasticsearch-9.6.0-005571?style=flat-square&logo=elasticsearch&logoColor=white)
+![Kibana](https://img.shields.io/badge/Kibana-9.6.0-005571?style=flat-square&logo=kibana&logoColor=white)
+![Filebeat](https://img.shields.io/badge/Filebeat-9.6.0-005571?style=flat-square&logo=beats&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-13.3.2-F46800?style=flat-square&logo=grafana&logoColor=white)
 ![Docker Compose](https://img.shields.io/badge/Docker_Compose-v2-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)
 
@@ -129,15 +130,15 @@ política ILM (`filebeat setup --index-management`) antes de coletar.
 
 ## Stack
 
-Versões fixadas no `docker-compose.yaml` e verificadas em **01/10/2026**:
+Versões fixadas no `docker-compose.yaml` e verificadas em **07/12/2026**:
 
 | Camada | Tecnologia | Versão | Função |
 |---|---|---|---|
-| Armazenamento | Elasticsearch | 9.5.4 | Armazenamento e busca |
-| Exploração | Kibana | 9.5.4 | Exploração dos eventos |
-| Coleta | Filebeat | 9.5.4 | Coleta e decodificação de NetFlow/IPFIX |
-| Visualização | Grafana | 13.2.3 | Dashboard de tráfego |
-| Bootstrap | curl (`curlimages/curl`) | 8.22.0 | Inicialização da senha de `kibana_system` |
+| Armazenamento | Elasticsearch | 9.6.0 | Armazenamento e busca |
+| Exploração | Kibana | 9.6.0 | Exploração dos eventos |
+| Coleta | Filebeat | 9.6.0 | Coleta e decodificação de NetFlow/IPFIX |
+| Visualização | Grafana | 13.3.2 | Dashboard de tráfego |
+| Bootstrap | curl (`curlimages/curl`) | 8.23.0 | Inicialização da senha de `kibana_system` |
 | Orquestração | Docker Compose | v2 | Serviços, rede, volumes |
 | Testes | Python 3 (biblioteca padrão) | 3 | `.env` e smoke test |
 
@@ -477,7 +478,7 @@ Os volumes atuais têm nomes diferentes dos usados com Elastic 8.12.2/Grafana 11
 não migra nem apaga os volumes antigos automaticamente.
 
 > [!CAUTION]
-> **Não monte um volume 8.12.2 diretamente no Elasticsearch 9.5.4.** Para preservar dados, siga o
+> **Não monte um volume 8.12.2 diretamente no Elasticsearch 9.6.0.** Para preservar dados, siga o
 > [caminho de atualização da Elastic](https://www.elastic.co/docs/deploy-manage/upgrade/deployment-or-cluster),
 > incluindo versões intermediárias e verificação de compatibilidade. Faça backup antes da migração. Para
 > testes do zero, use volumes novos.
@@ -485,6 +486,11 @@ não migra nem apaga os volumes antigos automaticamente.
 Para uma atualização futura, revise as notas de versão, altere as tags no Compose, planeje a compatibilidade
 dos volumes e execute os testes após a inicialização. Voltar somente a tag da imagem não é um rollback
 seguro de dados já migrados.
+
+Quem já roda 9.5.x e Grafana 13.2.x usa os mesmos volumes (`elasticsearch_v9_data` e `grafana_v13_data`):
+a passagem para Elastic 9.6.0 e Grafana 13.3.2 é atualização direta dentro da mesma major, sem reindexação,
+mas só de ida. Antes de `docker compose pull && docker compose up -d`, faça snapshot do Elasticsearch e
+cópia do volume do Grafana.
 
 <a id="operacao"></a>
 

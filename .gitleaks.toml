@@ -1,0 +1,12 @@
+# gitleaks — netflow-stack. Parte das regras padrão; as exceções abaixo foram conferidas
+# uma a uma em 10/12/2026. Regra específica fora delas continua valendo.
+title = "gitleaks — netflow-stack"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "curl -u com a senha vinda de variável ($$VAR) no healthcheck do compose: não é segredo."
+targetRules = ["curl-auth-user"]
+regexTarget = "line"
+regexes = ['''-u "[a-z]+:\$\$[A-Z_{]''']
